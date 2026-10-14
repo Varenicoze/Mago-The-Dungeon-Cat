@@ -2,8 +2,11 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - Floor
+  - Walls
+  - UnbreakableObjects
   layers:
   - Default
   - TransparentFX
@@ -38,6 +41,23 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Floor
+    uniqueID: 161861085
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Walls
+    uniqueID: 2065016517
+    locked: 0
+  - name: Player
+    uniqueID: 3295188419
+    locked: 0
+  - name: UnbreakableObjects
+    uniqueID: 1622795745
+    locked: 0
+  - name: Effects
+    uniqueID: 2297657581
+    locked: 0
+  m_RenderingLayers:
+  - Default

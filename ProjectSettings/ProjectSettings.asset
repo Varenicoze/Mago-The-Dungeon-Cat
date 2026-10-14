@@ -839,7 +839,7 @@ PlayerSettings:
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
   metroPackageName: Mago-The-Dungeon-Cat-Temp
-  metroPackageVersion: 
+  metroPackageVersion: 1.0.0.0
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
@@ -847,7 +847,7 @@ PlayerSettings:
   metroCertificateNotAfter: 0000000000000000
   metroApplicationDescription: Mago-The-Dungeon-Cat-Temp
   wsaImages: {}
-  metroTileShortName: 
+  metroTileShortName: Mago-The-Dungeon-Cat-Temp
   metroTileShowName: 0
   metroMediumTileShowName: 0
   metroLargeTileShowName: 0
