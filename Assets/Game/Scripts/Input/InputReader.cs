@@ -5,9 +5,9 @@ namespace Game.Scripts.Input
 {
     public class InputReader : MonoBehaviour, IInputReader
     {
-        private InputSystem_Actions _inputActions;
+        private InputSystemActionsAsset _actions;
     
-        public Vector2 Direction { get; private set; }
+        public Vector2 MoveDirection { get; private set; }
         public bool IsJumpRequested { get; private set; }
         public bool IsAttackRequested { get; private set; }
         public bool IsNextRequested { get; private set; }
@@ -15,33 +15,27 @@ namespace Game.Scripts.Input
 
         private void Awake()
         {
-            _inputActions = new InputSystem_Actions();
+            _actions = new InputSystemActionsAsset();
         }
 
         private void OnEnable()
         {
-            _inputActions.Enable();
+            _actions.Enable();
             
-            _inputActions.Player.Move.performed += ctx => Direction = ctx.ReadValue<Vector2>();
-            _inputActions.Player.Move.canceled += ctx => Direction = Vector2.zero;
+            _actions.Player.Move.performed += ctx => MoveDirection = ctx.ReadValue<Vector2>();
+            _actions.Player.Move.canceled += ctx => MoveDirection = Vector2.zero;
+
+            _actions.Player.Attack.performed += ctx => IsAttackRequested = true;
+            _actions.Player.Attack.canceled += ctx => IsAttackRequested = false;
+            
+            _actions.Player.Next.performed += ctx => IsNextRequested = true;
+            _actions.Player.Next.canceled += ctx => IsNextRequested = false;
+            
+            _actions.Player.Previous.performed += ctx => IsPreviousRequested = true;
+            _actions.Player.Previous.canceled += ctx => IsPreviousRequested = false;
+        }
+
         
-            _inputActions.Player.Jump.performed += ctx => IsJumpRequested = true;
-            _inputActions.Player.Jump.canceled += ctx => IsJumpRequested = false;
-
-            _inputActions.Player.Attack.performed += ctx => IsAttackRequested = true;
-            _inputActions.Player.Attack.canceled += ctx => IsAttackRequested = false;
-            
-            _inputActions.Player.Next.performed += ctx => IsNextRequested = true;
-            _inputActions.Player.Next.canceled += ctx => IsNextRequested = false;
-            
-            _inputActions.Player.Previous.performed += ctx => IsPreviousRequested = true;
-            _inputActions.Player.Previous.canceled += ctx => IsPreviousRequested = false;
-        }
-
-        private void OnDisable()
-        {
-            _inputActions.Disable();
-        }
         
         public void ResetNextRequest() => IsNextRequested = false;
         public void ResetPreviousRequest() => IsPreviousRequested = false;
@@ -50,5 +44,30 @@ namespace Game.Scripts.Input
         {
             IsJumpRequested = false;
         }
+        
+        public void ResetAttackRequested()
+        {
+            IsAttackRequested = false;
+        }
+
+        private void OnMovePerformed(InputAction.CallbackContext ctx)
+        {
+            MoveDirection = ctx.ReadValue<Vector2>();
+        }
+
+        private void OnMoveCanceled(InputAction.CallbackContext ctx)
+        {
+            MoveDirection = Vector2.zero;
+        }
+
+        public void ConsumeAttackInput()
+        {
+            IsAttackRequested = false;
+        }
+        
+        private void OnDisable()
+        {
+            _actions.Disable();
+        }
     }
-}//PlayerInputActions
+}

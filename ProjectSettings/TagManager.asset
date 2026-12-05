@@ -50,6 +50,9 @@ TagManager:
   - name: Walls
     uniqueID: 2065016517
     locked: 0
+  - name: BreakableObjects
+    uniqueID: 2080412955
+    locked: 0
   - name: Player
     uniqueID: 3295188419
     locked: 0

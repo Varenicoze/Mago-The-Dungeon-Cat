@@ -11,13 +11,13 @@ public class WeaponInventory : MonoBehaviour
     private WeaponData[] _weaponSlots;
     private int _currentIndex = -1;
     private Weapon _currentActiveWeapon;
-    private IInputReader _inputReader;
+    private InputReader _inputReader;
 
     public System.Action<int, WeaponData> OnSlotUpdated;
     
     private void Awake()
     {
-        _inputReader = GetComponent<IInputReader>();
+        _inputReader = FindFirstObjectByType<InputReader>();
         _weaponSlots = new WeaponData[_maxSlots]; //инициализация массива слотов
     }
     
@@ -38,37 +38,49 @@ public class WeaponInventory : MonoBehaviour
 
                 OnSlotUpdated?.Invoke(i, newWeapon);// отправляем сигнал в UI интерфейс
 
-                if (_currentIndex == -1)// && _weaponSlots != null)
+                if (_currentIndex == -1)
                 {
                     EquipWeapon(i);
                 }
-
+                //Debug.Log("предмет подобран");
                 return true; //предмет подобран
             }
         }
-        
+        //Debug.Log("предмет not подобран");
         return false; // подбор не удался,инвентарь заполнен
     }
 
     private void Update()
     {
-        if (_inputReader == null || GetWeaponCount() <= 1) return;
-        //переключение оружия, листаем вперед
-        if (_inputReader.IsNextRequested)
+        //Debug.Log("WeaponInventory Update is working!");
+        if (_inputReader == null)
         {
-            SwitchWeapon(1);
-            if (_inputReader is InputReader uniqueReader) uniqueReader.ResetNextRequest();
+            //Debug.LogError("1._inputReader == null");
+            return;
         }
-        //листаем назад
-        if (_inputReader.IsPreviousRequested)
+
+        if (GetWeaponCount() > 1)
         {
-            SwitchWeapon(-1);
-            if (_inputReader is InputReader uniqueReader) uniqueReader.ResetPreviousRequest();
+            //переключение оружия, листаем вперед
+            if (_inputReader.IsNextRequested)
+            {
+                SwitchWeapon(1);
+                if (_inputReader is InputReader uniqueReader) uniqueReader.ResetNextRequest();
+            }
+            //листаем назад
+            if (_inputReader.IsPreviousRequested)
+            {
+                SwitchWeapon(-1);
+                if (_inputReader is InputReader uniqueReader) uniqueReader.ResetPreviousRequest();
+            }
         }
+        
         //Attack
         if (_inputReader.IsAttackRequested && _currentActiveWeapon != null)
         {
+            //Debug.LogError("2.Button pressed! Current Weapon: " + (_currentActiveWeapon != null ? _currentActiveWeapon.name : "NULL"));
             _currentActiveWeapon.Attack();
+            _inputReader.ConsumeAttackInput();
         }
     }
 
@@ -100,16 +112,11 @@ public class WeaponInventory : MonoBehaviour
         
         WeaponData data = _weaponSlots[_currentIndex];
         if (data == null) return;
-
-        if (_weaponSlot == null || _weaponSlots.Length <= _currentIndex || _weaponSlot == null)
-        {
-            Debug.LogWarning($"Инвентарь: не настроена точка оружия для слота");
-            return;
-        }
         
         // павним префаб нового оружия в руки
         GameObject weaponObj = Instantiate(data.Prefab, _weaponSlot.position, _weaponSlot.rotation, _weaponSlot);
         _currentActiveWeapon = weaponObj.GetComponent<Weapon>();
+        //Debug.Log("предмет in hands");
     }
 
     private int GetWeaponCount()

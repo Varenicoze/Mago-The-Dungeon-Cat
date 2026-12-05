@@ -1,7 +1,7 @@
 namespace Game.Scripts.Combat
 {
-    public class IDamagable
+    public interface IDamagable
     {
-        
+        void TakeDamage(int damage);
     }
 }

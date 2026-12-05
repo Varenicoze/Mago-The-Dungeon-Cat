@@ -6,7 +6,7 @@ using System;
 public struct LootDrop
 {
     public WeaponData Item;
-    [Range(0, 100)] public int DropRate; //ем выше число, тем чаще выпадает
+    [Range(0, 100)] public int DropRate; //чем выше число, тем чаще выпадает
 }
 
 [CreateAssetMenu(fileName = "NewLootTable", menuName = "Items/Loot Table")]

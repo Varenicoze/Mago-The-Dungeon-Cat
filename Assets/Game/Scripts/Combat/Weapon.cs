@@ -6,6 +6,6 @@ public abstract class Weapon : MonoBehaviour
 {
     [SerializeField] protected WeaponData _weaponData;
 
+    public WeaponData Data => _weaponData;
     public abstract void Attack();
-    public event Action<Transform, GameObject> OnFight;
 }

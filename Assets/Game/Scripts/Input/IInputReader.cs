@@ -2,9 +2,10 @@ using UnityEngine;
 
 public interface IInputReader
 {
-    Vector2 Direction { get; }
-    bool IsJumpRequested { get; }
+    Vector2 MoveDirection { get; }
     bool IsAttackRequested { get; }
     bool IsNextRequested { get; }
     bool IsPreviousRequested { get; }
+
+    void ConsumeAttackInput();
 }

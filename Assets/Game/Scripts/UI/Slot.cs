@@ -16,6 +16,7 @@ namespace Game.Scripts.UI
             {
                 iconImage.sprite = data.Icon;
                 iconImage.color = Color.white;// убираем прозрачность
+                iconImage.enabled = true;
                 iconImage.gameObject.SetActive(true);//включаем объект с картинкой
             }
         }
