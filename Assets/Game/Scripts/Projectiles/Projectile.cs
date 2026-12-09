@@ -33,19 +33,8 @@ namespace Game.Scripts.Projectiles
             _rb.linearVelocity = transform.right * _speed;
         }
 
-        /*public void OnSpawned(Transform playerSide)
-        {
-            float direction = playerSide.lossyScale.x >= 0 ? 1f : -1f;
-            
-            Vector3 arrowScale = transform.localScale;
-            arrowScale.x = Mathf.Abs(arrowScale.x) * direction;
-            transform.localScale = arrowScale;
-        }*/
-
         public void Update()
         {
-            //transform.Translate(Vector3.right * (_speed * Time.deltaTime));
-            
             _timer += Time.deltaTime;
             if (_timer >= _lifeTime)
             {
@@ -67,7 +56,7 @@ namespace Game.Scripts.Projectiles
         {//логика попадания
             if (other.CompareTag("Player") || other.isTrigger) return;
             
-            Debug.Log("arrow collided with " + other.name);
+            //Debug.Log("arrow collided with " + other.name);
 
             if (other.TryGetComponent(out IDamagable damagable))
             {

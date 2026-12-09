@@ -7,18 +7,24 @@ namespace Game.Scripts.Combat
     {
         [Header("Sprites")]
         [SerializeField] private Sprite _intactSprite;
+        [SerializeField] private Sprite _aBitBrokenSprite;
+        [SerializeField] private Sprite _quiteBrokenSprite;
         [SerializeField] private Sprite _brokenSprite;
         
         [Header("Sprites")]
-        [SerializeField] private int _health = 1;
+        [SerializeField] private int _health = 3;
         [SerializeField] private bool _disableColliderOnBreak = true;
         
         private SpriteRenderer _spriteRenderer;
         private Collider2D _collider;
+        private int _maxHealth;
+        private bool _breaking1;
+        private bool _breaking2;
         private bool _isBroken;
 
         private void Awake()
         {
+            _maxHealth = _health;
             _spriteRenderer = GetComponent<SpriteRenderer>();
             _collider = GetComponent<Collider2D>();
             
@@ -34,6 +40,22 @@ namespace Game.Scripts.Combat
             if (_health <= 0)
             {
                 Break();
+                return;
+            }
+            
+            float healthPercent = (float)_health / _maxHealth;//float обязат, иначе всегда 0
+            //(бо C# разделит целые числа нацело и всегда будет 0)
+            if (healthPercent <= 0.35f)//<= 35 HP(quiteBroken)
+            {
+                _breaking2 = true;
+                if(_quiteBrokenSprite != null)
+                    _spriteRenderer.sprite = _quiteBrokenSprite;
+            }
+            else if (healthPercent < 1f) //<100%, >35(aBitBroken)
+            {
+                _breaking1 = true;
+                if(_aBitBrokenSprite != null)
+                    _spriteRenderer.sprite = _aBitBrokenSprite;
             }
         }
 
@@ -41,10 +63,10 @@ namespace Game.Scripts.Combat
         {
             _isBroken = true;
             
-            if(_brokenSprite != null)
+            if(_brokenSprite is not null)
                 _spriteRenderer.sprite = _brokenSprite;
             
-            if (_disableColliderOnBreak && _collider != null)
+            if (_disableColliderOnBreak && _collider is not null)
                 _collider.enabled = false;
         }
     }

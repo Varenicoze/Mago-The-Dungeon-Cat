@@ -1,16 +1,14 @@
 using UnityEngine;
-using System.Collections.Generic;
 using Game.Scripts.Input;
 
 public class WeaponInventory : MonoBehaviour
 {
     [SerializeField] private Transform _weaponSlot; // точка крепления оружия в руках перса
     [SerializeField] private int _maxSlots = 2; // максимальное кол-во слотов
-    
-    //private List<WeaponData> _unlockedWeapons = new List<WeaponData>();
     private WeaponData[] _weaponSlots;
     private int _currentIndex = -1;
     private Weapon _currentActiveWeapon;
+    public Weapon CurrentActiveWeapon => _currentActiveWeapon;
     private InputReader _inputReader;
 
     public System.Action<int, WeaponData> OnSlotUpdated;
@@ -50,10 +48,10 @@ public class WeaponInventory : MonoBehaviour
         return false; // подбор не удался,инвентарь заполнен
     }
 
-    private void Update()
+    /*private void Update()
     {
         //Debug.Log("WeaponInventory Update is working!");
-        if (_inputReader == null)
+        if (_inputReader is null)
         {
             //Debug.LogError("1._inputReader == null");
             return;
@@ -76,15 +74,15 @@ public class WeaponInventory : MonoBehaviour
         }
         
         //Attack
-        if (_inputReader.IsAttackRequested && _currentActiveWeapon != null)
+        if (_inputReader.IsAttackRequested && _currentActiveWeapon is not null)
         {
             //Debug.LogError("2.Button pressed! Current Weapon: " + (_currentActiveWeapon != null ? _currentActiveWeapon.name : "NULL"));
             _currentActiveWeapon.Attack();
-            _inputReader.ConsumeAttackInput();
+            //_inputReader.ConsumeAttackInput();
         }
-    }
+    }*/
 
-    private void SwitchWeapon(int direction)
+    public void SwitchWeapon(int direction)
     {
         int attempts = 0;
         int nextIndex = _currentIndex;
@@ -92,7 +90,7 @@ public class WeaponInventory : MonoBehaviour
         while (attempts < _maxSlots)
         {
             nextIndex = (nextIndex + direction + _maxSlots) % _maxSlots;
-            if (_weaponSlots[nextIndex] != null)
+            if (_weaponSlots[nextIndex] is not null)
             {
                 EquipWeapon(nextIndex);
                 return;
@@ -105,13 +103,13 @@ public class WeaponInventory : MonoBehaviour
     {
         _currentIndex = index;
 
-        if (_currentActiveWeapon != null)
+        if (_currentActiveWeapon is not null)
         {
             Destroy(_currentActiveWeapon.gameObject);
         }
         
         WeaponData data = _weaponSlots[_currentIndex];
-        if (data == null) return;
+        if (data is null) return;
         
         // павним префаб нового оружия в руки
         GameObject weaponObj = Instantiate(data.Prefab, _weaponSlot.position, _weaponSlot.rotation, _weaponSlot);
@@ -124,7 +122,7 @@ public class WeaponInventory : MonoBehaviour
         int count = 0;
         foreach (var slot in _weaponSlots)
         {
-            if (slot != null) count++;
+            if (slot is not null) count++;
         }
         return count;
     }

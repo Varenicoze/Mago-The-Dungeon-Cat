@@ -1,7 +1,7 @@
 using Game.Scripts.Combat;
 using UnityEngine;
 using System.Collections;
-// логика Physics2D.OverLapCircle для поиска врагов
+
 public class MeleeWeapon : Weapon
 {
     [Header("Attack Settings")]
@@ -27,7 +27,7 @@ public class MeleeWeapon : Weapon
         {
             if (hit.TryGetComponent(out IDamagable damagable))
             {//берем урон из ScriptObj/1 урон по умолчанию
-                int damage = _weaponData != null ? _weaponData.Damage : 1;
+                int damage = _weaponData is not null ? _weaponData.Damage : 1;
                 damagable.TakeDamage(damage);
             }
         }
@@ -47,14 +47,6 @@ public class MeleeWeapon : Weapon
             transform.localRotation = Quaternion.Lerp(targetRotate, startRotate, swing / _swingDuration);
             yield return null;
         }
-        
-        swing = 0f;
-        while (swing < _swingDuration)
-        {
-            swing += Time.deltaTime;
-            transform.localRotation = Quaternion.Lerp(targetRotate, startRotate, swing / _swingDuration);
-            yield return null;
-        }
 
         transform.localRotation = startRotate;
         _isAttacking = false;
@@ -64,6 +56,5 @@ public class MeleeWeapon : Weapon
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, _attackRadius);
-        //Gizmos.DrawSphere(transform.position, _attackRadius);
     }
 }

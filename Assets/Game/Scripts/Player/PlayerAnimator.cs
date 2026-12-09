@@ -3,31 +3,37 @@ using UnityEngine;
 
 namespace Game.Scripts.Player
 {
+    [RequireComponent(typeof(Animator))]
     public class PlayerAnimator : MonoBehaviour
     {
         private Animator _animator;
-        private CharacterMovement _characterMovement;
-        private InputReader _inputReader;
         
-        public CharacterMovement CharacterMovement;
-        public InputReader InputReader;
-        
-        private float moveInput;
+        private static readonly int MoveHash = Animator.StringToHash("Move");
+        private static readonly int AttackHash = Animator.StringToHash("Attack");
 
         private void Awake()
         {
-            _inputReader = FindFirstObjectByType<InputReader>();
             _animator = GetComponent<Animator>();
         }
-        
+
+        private void OnEnable()
+        {
+            InputReader.OnAttack += HandleAttack;
+        }
+
+        private void OnDisable()
+        {
+            InputReader.OnAttack -= HandleAttack;
+        }
+
         private void Update()
         {
-            _animator.SetFloat("Move", _inputReader.MoveDirection.sqrMagnitude);//Mathf.Abs(velocity.x));//, _inputReader.Direction.sqrMagnitude));
-            
-            if (_inputReader.IsAttackRequested)
-            {
-                _animator.SetTrigger("Attack");
-            }
+            _animator.SetFloat(MoveHash, InputReader.MoveDirection.sqrMagnitude);
+        }
+
+        private void HandleAttack()
+        {
+            _animator.SetTrigger(AttackHash);
         }
     }
 }

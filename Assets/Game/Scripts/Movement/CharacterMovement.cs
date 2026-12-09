@@ -1,4 +1,3 @@
-using Game.Scripts;
 using Game.Scripts.Input;
 using UnityEngine;
 
@@ -13,20 +12,27 @@ public class CharacterMovement : MonoBehaviour
 
     private void Awake()
     {
+        _inputReader = FindFirstObjectByType<InputReader>();
         _rb = GetComponent<Rigidbody2D>();
     }
 
-    public void Move(Vector2 direction)
+    private void FixedUpdate()
     {
-        _rb.linearVelocity = direction * _speed;
-        //Vector2 direction = InputReader.MoveDirection;
+        Move();
+    }
+
+    public void Move()
+    {
+        Vector2 direction = InputReader.MoveDirection;
+        
         if(direction.sqrMagnitude > 1)
             direction.Normalize();
         
-        Vector2 velocity = _rb.linearVelocity;
-        velocity.x = direction.x * _speed;
+        _rb.linearVelocity = direction * _speed;
         
-        _rb.linearVelocity = velocity;
+        /*Vector2 velocity = _rb.linearVelocity;
+        velocity.x = direction.x * _speed;
+        _rb.linearVelocity = velocity;*/
             
         if (direction.x != 0)
         {

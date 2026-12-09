@@ -1,11 +1,12 @@
-using UnityEngine;
+/*using UnityEngine;
 
 public interface IInputReader
 {
-    Vector2 MoveDirection { get; }
+    //static Vector2 MoveDirection { get; }
+    static Vector2 MoveDirection { get; private set; }
     bool IsAttackRequested { get; }
-    bool IsNextRequested { get; }
-    bool IsPreviousRequested { get; }
+    bool _nextAction { get; }
+    bool _previousAction { get; }
 
-    void ConsumeAttackInput();
-}
+    //void ConsumeAttackInput();
+}*/

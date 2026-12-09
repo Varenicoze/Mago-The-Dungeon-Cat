@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: FineSwordData
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   WeaponName: Fine sword
-  Damage: 3
+  Damage: 2
   Prefab: {fileID: 8181378967491010932, guid: 55bdad54dd4e15f4d8f389bf2e3b6006, type: 3}
   Icon: {fileID: -199367064543288373, guid: cff3bcde78b556d4a86c6069b7ad26e0, type: 3}

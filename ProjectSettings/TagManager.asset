@@ -47,20 +47,23 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Player
+    uniqueID: 3295188419
+    locked: 0
   - name: Walls
     uniqueID: 2065016517
     locked: 0
   - name: BreakableObjects
     uniqueID: 2080412955
     locked: 0
-  - name: Player
-    uniqueID: 3295188419
-    locked: 0
   - name: UnbreakableObjects
     uniqueID: 1622795745
     locked: 0
   - name: Effects
     uniqueID: 2297657581
+    locked: 0
+  - name: WallExtentions
+    uniqueID: 2775926557
     locked: 0
   m_RenderingLayers:
   - Default
