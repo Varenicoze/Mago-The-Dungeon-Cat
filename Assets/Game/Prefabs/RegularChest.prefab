@@ -81,8 +81,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -999778877
-  m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingLayer: 4
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6693925927053039109, guid: cff3bcde78b556d4a86c6069b7ad26e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -155,6 +155,8 @@ MonoBehaviour:
   _lootTable: {fileID: 11400000, guid: d806b30c81578614aa58b45f340723e9, type: 2}
   _collectablePrefab: {fileID: 6392200916860370156, guid: 6fdffb49ff07d894c8b244422f4ef368, type: 3}
   _openedChestSprite: {fileID: 3763096262488286391, guid: cff3bcde78b556d4a86c6069b7ad26e0, type: 3}
+  _disableColliderOnBreak: 1
+  _collider: {fileID: 570731619047381362}
 --- !u!61 &570731619047381362
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -189,7 +191,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.25}
+  m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}

@@ -5,6 +5,7 @@ public class WeaponInventory : MonoBehaviour
 {
     [SerializeField] private Transform _weaponSlot; // точка крепления оружия в руках перса
     [SerializeField] private int _maxSlots = 2; // максимальное кол-во слотов
+    [SerializeField] private LayerMask _wallsLayer;
     private WeaponData[] _weaponSlots;
     private int _currentIndex = -1;
     private Weapon _currentActiveWeapon;
@@ -33,7 +34,6 @@ public class WeaponInventory : MonoBehaviour
             if (_weaponSlots[i] == null)
             {
                 _weaponSlots[i] = newWeapon;
-
                 OnSlotUpdated?.Invoke(i, newWeapon);// отправляем сигнал в UI интерфейс
 
                 if (_currentIndex == -1)
@@ -44,43 +44,21 @@ public class WeaponInventory : MonoBehaviour
                 return true; //предмет подобран
             }
         }
+        //свободных слотов нет? - заменяем активное оружие
+        if (_currentIndex != -1)
+        {
+            DropWeapon(_currentIndex);//выбрасываем старое оружие на землю
+            
+            _weaponSlots[_currentIndex] = newWeapon;
+            OnSlotUpdated?.Invoke(_currentIndex, newWeapon);//обновляем UI
+            EquipWeapon(_currentIndex);//берем новое оружие в руки
+            
+            return true;//подобрали предмет
+        }
+        
         //Debug.Log("предмет not подобран");
         return false; // подбор не удался,инвентарь заполнен
     }
-
-    /*private void Update()
-    {
-        //Debug.Log("WeaponInventory Update is working!");
-        if (_inputReader is null)
-        {
-            //Debug.LogError("1._inputReader == null");
-            return;
-        }
-
-        if (GetWeaponCount() > 1)
-        {
-            //переключение оружия, листаем вперед
-            if (_inputReader.IsNextRequested)
-            {
-                SwitchWeapon(1);
-                if (_inputReader is InputReader uniqueReader) uniqueReader.ResetNextRequest();
-            }
-            //листаем назад
-            if (_inputReader.IsPreviousRequested)
-            {
-                SwitchWeapon(-1);
-                if (_inputReader is InputReader uniqueReader) uniqueReader.ResetPreviousRequest();
-            }
-        }
-        
-        //Attack
-        if (_inputReader.IsAttackRequested && _currentActiveWeapon is not null)
-        {
-            //Debug.LogError("2.Button pressed! Current Weapon: " + (_currentActiveWeapon != null ? _currentActiveWeapon.name : "NULL"));
-            _currentActiveWeapon.Attack();
-            //_inputReader.ConsumeAttackInput();
-        }
-    }*/
 
     public void SwitchWeapon(int direction)
     {
@@ -125,5 +103,71 @@ public class WeaponInventory : MonoBehaviour
             if (slot is not null) count++;
         }
         return count;
+    }
+
+    private void DropWeapon(int slotIndex)
+    {
+        WeaponData weaponToDrop = _weaponSlots[slotIndex];
+        if (weaponToDrop == null || weaponToDrop.Prefab is null) return;
+        
+        GameObject droppedObj = Instantiate(weaponToDrop.Prefab, transform.position, Quaternion.identity);
+
+        Vector2 dropDirection;
+        float checkWallRadius = 1f;
+        
+        Collider2D nearWall = Physics2D.OverlapCircle(transform.position, checkWallRadius, _wallsLayer);
+        if (nearWall != null)
+        {
+            Vector2 closestWallPoint = nearWall.ClosestPoint(transform.position);
+            Vector2 awayFromWall = ((Vector2)transform.position - closestWallPoint).normalized;
+            
+            if (awayFromWall ==  Vector2.zero) awayFromWall = Vector2.down;
+            
+            float randomAngle = Random.Range(-30f, 30f);
+            dropDirection = Quaternion.Euler(0,0, randomAngle) * awayFromWall;
+        }
+        else
+        {
+            dropDirection = Random.insideUnitCircle.normalized;
+            if (dropDirection == Vector2.zero) dropDirection = Vector2.down;
+        }
+
+        float dropDistance = 1f;
+        float itemRadius = 0.35f;//примерный радиус подбираемого предмета
+        //страховка если узкий проход
+        RaycastHit2D hit = Physics2D.CircleCast(transform.position, itemRadius, dropDirection, dropDistance, _wallsLayer);
+        if (hit.collider != null)
+        {//стена близко? - останавливаем предмет на 0.3 юнита от нее
+            dropDistance = Mathf.Max(0f, hit.distance - 0.2f);
+        }
+        
+        Vector3 targetPosition = transform.position + (Vector3)(dropDirection * dropDistance);
+        
+        StartCoroutine(MoveDroppedItem(droppedObj.transform, targetPosition, 0.15f));
+    }
+
+    private System.Collections.IEnumerator MoveDroppedItem(Transform itemTransform, Vector3 targetPos, float duration)
+    {
+        Vector3 startPos = itemTransform.position;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            if (itemTransform == null) yield break;
+            
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            t = 1f - Mathf.Pow(1f - t, 3f);
+            
+            float arc = Mathf.Sin(t * Mathf.PI) * 0.5f;
+            
+            Vector3 currentPos = Vector3.Lerp(startPos, targetPos, t);
+            currentPos.y += arc;
+            
+            itemTransform.position = currentPos;
+            yield return null;
+        }
+        
+        if (itemTransform != null) itemTransform.position = targetPos;
     }
 }

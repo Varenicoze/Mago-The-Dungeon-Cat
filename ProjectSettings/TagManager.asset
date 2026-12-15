@@ -7,6 +7,7 @@ TagManager:
   - Floor
   - Walls
   - UnbreakableObjects
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -14,7 +15,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Walls
   - 
   - 
   - 
@@ -41,26 +42,35 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Waters
+    uniqueID: 3887136341
+    locked: 0
   - name: Floor
     uniqueID: 161861085
-    locked: 0
-  - name: Default
-    uniqueID: 0
-    locked: 0
-  - name: Player
-    uniqueID: 3295188419
     locked: 0
   - name: Walls
     uniqueID: 2065016517
     locked: 0
-  - name: BreakableObjects
-    uniqueID: 2080412955
+  - name: Default
+    uniqueID: 0
     locked: 0
   - name: UnbreakableObjects
     uniqueID: 1622795745
     locked: 0
+  - name: BreakableObjects
+    uniqueID: 2080412955
+    locked: 0
+  - name: Enemys
+    uniqueID: 538583917
+    locked: 0
+  - name: Player
+    uniqueID: 3295188419
+    locked: 0
   - name: Effects
     uniqueID: 2297657581
+    locked: 0
+  - name: TravelTubes
+    uniqueID: 209855437
     locked: 0
   - name: WallExtentions
     uniqueID: 2775926557

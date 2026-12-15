@@ -79,8 +79,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -999778877
-  m_SortingLayer: 3
+  m_SortingLayerID: 2080412955
+  m_SortingLayer: 1
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9207831830945206263, guid: cff3bcde78b556d4a86c6069b7ad26e0, type: 3}
@@ -152,6 +152,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Combat.BreackableProp
   _intactSprite: {fileID: -9207831830945206263, guid: cff3bcde78b556d4a86c6069b7ad26e0, type: 3}
+  _aBitBrokenSprite: {fileID: 0}
+  _quiteBrokenSprite: {fileID: 0}
   _brokenSprite: {fileID: 4309723472638351372, guid: cff3bcde78b556d4a86c6069b7ad26e0, type: 3}
   _health: 1
   _disableColliderOnBreak: 1

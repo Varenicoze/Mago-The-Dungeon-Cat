@@ -4,12 +4,15 @@ public class CollectableItem : MonoBehaviour // этот предмет лежи
 {
     [SerializeField] private WeaponData _weaponData;
     [SerializeField] private SpriteRenderer _spriteRenderer;
+    private float _pickupDelay = 1f;
+    private float _spawnTime;
 
     private void Awake()
     {
+        _spawnTime = Time.time;
+        
         if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
         if (_weaponData != null) Initialize(_weaponData);
-            //_spriteRenderer.sprite = _weaponData.Icon;
         
     }
     
@@ -25,13 +28,17 @@ public class CollectableItem : MonoBehaviour // этот предмет лежи
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
+        if (Time.time < _spawnTime + _pickupDelay) return;
+        
         if (collision.TryGetComponent<WeaponInventory>(out var inventory))
         {
-            inventory.AddWeapon(_weaponData); //росто вызываем добавление
-            //Debug.Log($"Deleting object on the floor");
-            Destroy(gameObject);
+            if (inventory.AddWeapon(_weaponData)) //just вызываем добавление
+            {
+                //Debug.Log($"Deleting object on the floor");
+                Destroy(gameObject);
+            }
         }
     }
 }
